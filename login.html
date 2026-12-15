@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">                      
+    <title>Login</title>
+</head>
+<body>
+    <h2>Login</h2>
+</body>
+
+    <form id="loginForm">
+        <label for="username">Username:</label><br>
+        <input type="text" id="username"><br><br>
+
+        <label for="password">Password:</label><br>
+        <input type="password" id="password"><br><br>
+
+        <button type="submit" id="loginBtn">Login</button>
+
+    </form>
+
+    <p id="error"></p>
+    <p id="attempts">Attempts left: 3</p>
+
+    <script>
+       const VALID_USERNAME = "admin";
+       const VALID_PASSWORD = "12345";
+
+       let attemptsLeft = 3;
+
+       const form = document.getElementById("loginForm");
+       const loginBtn = document.getElementById("loginBtn");
+       const errorMsg = document.getElementById("error");
+       const attemptsMsg = document.getElementById("attempts");
+
+       form.addEventListener("submit", function (event) {event.preventDefault});
+
+        if (attemptsLeft <= 0) {
+            return;
+        }
+
+       const username = document.getElementById("username").value;
+       const password = document.getElementById("password").value;
+
+       if (username === validUsername && password === validPassword) {
+        errorMsg.textContent = "";
+        alert("Login successful!");
+        } else {
+        attemptsLeft--;
+        errorMsg.textContent = "Inavlid credential";
+        attemptsMsg.textContent = "Attempts left: " + attemptsLef;
+
+        if (attemptsLeft === 0) {
+            loginBtn.disabled = true;
+        }
+    }
+    </script>
+</body>
+</html>
